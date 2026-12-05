@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "model": "EfficientSAM-Ti split ONNX",
+  "selection": "EfficientSAM-Ti is used instead of MobileSAM ViT-T: per the EfficientSAM paper (arXiv:2312.00863) the tiny variant is more accurate than MobileSAM while the split ONNX bundle is slightly smaller (~41 MB vs ~44.5 MB total). EfficientSAM is Apache-2.0, and the official repo publishes split encoder/decoder ONNX exports on its Hugging Face Space (export contributed by Kentaro Wada). EdgeSAM-3x remains excluded because its NTU S-Lab License 1.0 limits binary redistribution to non-commercial use.",
+  "upstream": {
+    "repository": "https://github.com/yformer/EfficientSAM",
+    "commit": "d525f622e6f640acf5a0fc37c7ca1f243da5bde0",
+    "license": "Apache-2.0",
+    "onnx": {
+      "space": "https://huggingface.co/spaces/yunyangx/EfficientSAM",
+      "note": "Split encoder/decoder ONNX exports from the official EfficientSAM Hugging Face Space, whose README attributes the ONNX export to Kentaro Wada."
+    }
+  },
+  "artifacts": {
+    "efficientsam-ti.encoder.onnx": {
+      "url": "https://huggingface.co/spaces/yunyangx/EfficientSAM/resolve/d8dbb1eee73bfb3392aa6f6e8944aeb13f3f4036/efficientsam_ti_encoder.onnx",
+      "sha256": "84ed466ffcc5c1f8d08409bc34a23bb364ab2c15e402cb12d4335a42be0e0951",
+      "bytes": 24799761,
+      "provenance": "EfficientSAM-Ti image encoder ONNX export hosted on the official yunyangx/EfficientSAM Hugging Face Space (commit d8dbb1e, Apache-2.0)."
+    },
+    "efficientsam-ti.decoder.onnx": {
+      "url": "https://huggingface.co/spaces/yunyangx/EfficientSAM/resolve/d8dbb1eee73bfb3392aa6f6e8944aeb13f3f4036/efficientsam_ti_decoder.onnx",
+      "sha256": "a62f8fa5ea080447c0689418d69e58f1e83e0b7adf9c142e2bd9bcc8045c0b11",
+      "bytes": 16565728,
+      "provenance": "EfficientSAM-Ti prompt/mask decoder ONNX export hosted on the official yunyangx/EfficientSAM Hugging Face Space (commit d8dbb1e, Apache-2.0)."
+    }
+  },
+  "runtime": {
+    "package": "onnxruntime-web",
+    "version": "1.27.0"
+  }
+}
